@@ -1,0 +1,349 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public educational profile for a student, teacher, or administrator without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher", "admin"]
+        },
+        "currentLevel": {
+          "type": "integer",
+          "description": "Current Soroban curriculum level (0 to 7)."
+        },
+        "totalPoints": {
+          "type": "integer"
+        },
+        "exercisesCompleted": {
+          "type": "integer"
+        },
+        "accuracyAvg": {
+          "type": "number"
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "classroomId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "currentLevel", "totalPoints", "exercisesCompleted", "accuracyAvg", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for user email and private account metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "LearningSession": {
+      "title": "LearningSession",
+      "description": "Completed exercise, assessment, mental Soroban, or Flash Anzan training session.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["practice", "assessment", "flash_anzan", "mental"]
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "totalCount": {
+          "type": "integer"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "level", "mode", "correctCount", "totalCount", "accuracy", "durationSeconds", "createdAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Earned curriculum level completion certificate.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "integer"
+        },
+        "levelTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "studentName", "level", "levelTitle", "accuracy", "issuedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Teacher-managed class or student group.",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "level": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["teacherId", "teacherName", "name", "level", "createdAt", "updatedAt"]
+    },
+    "ClassroomStudent": {
+      "title": "ClassroomStudent",
+      "description": "Student entry managed inside a teacher's classroom.",
+      "type": "object",
+      "properties": {
+        "classroomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "integer"
+        },
+        "accuracyAvg": {
+          "type": "number"
+        },
+        "completedExercises": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["classroomId", "teacherId", "fullName", "level", "accuracyAvg", "completedExercises", "notes", "createdAt", "updatedAt"]
+    },
+    "ClassroomAssignment": {
+      "title": "ClassroomAssignment",
+      "description": "Exercise configuration assigned to a classroom by a teacher.",
+      "type": "object",
+      "properties": {
+        "classroomId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "level": {
+          "type": "integer"
+        },
+        "operation": {
+          "type": "string",
+          "enum": ["add", "sub", "mixed", "mul", "div"]
+        },
+        "termsCount": {
+          "type": "integer"
+        },
+        "exerciseCount": {
+          "type": "integer"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["classroomId", "teacherId", "title", "level", "operation", "termsCount", "exerciseCount", "difficulty", "createdAt"]
+    },
+    "TeacherRequest": {
+      "title": "TeacherRequest",
+      "description": "Request by a signed-in user to be granted teacher permissions by an administrator.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "schoolName", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public non-PII user profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly owner-only / admin-only PII storage."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/LearningSession" },
+      "description": "Student exercise and Flash Anzan history."
+    },
+    "/users/{userId}/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Student earned certificates."
+    },
+    "/classrooms/{classroomId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Teacher-owned classrooms."
+    },
+    "/classrooms/{classroomId}/students/{studentRecordId}": {
+      "schema": { "$ref": "#/entities/ClassroomStudent" },
+      "description": "Student roster inside a classroom."
+    },
+    "/classrooms/{classroomId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/ClassroomAssignment" },
+      "description": "Assignments created by the classroom teacher."
+    },
+    "/teacherRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/TeacherRequest" },
+      "description": "Teacher role elevation requests reviewed by admins."
+    }
+  }
+}

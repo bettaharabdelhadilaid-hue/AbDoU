@@ -1,0 +1,6 @@
+{
+  "name": "SOROBAN MASTER PRO",
+  "description": "منصة تعليمية احترافية متكاملة لتعليم السوروبان الياباني والحساب الذهني والفلاش أنزان للطلاب والمعلمين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
